@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - FetalAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .status-badge {
+            display: inline-block;
+            padding: 1rem 3rem;
+            border-radius: 2rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 2rem 0;
+            color: white;
+            box-shadow: 0 10px 30px -10px currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FetalAI Result</h1>
+            <p class="subtitle">Based on the provided metrics, here is the analysis</p>
+        </header>
+
+        <main class="card" style="text-align: center;">
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">Fetal Health Condition:</p>
+            <div class="status-badge" style="background-color: {{ color }}; box-shadow: 0 10px 40px -10px {{ color }};">
+                {{ prediction }}
+            </div>
+            
+            <p style="margin-top: 1rem; color: var(--text-secondary);">
+                {% if prediction == 'Normal' %}
+                    The fetal health metrics are within normal ranges. Continue regular monitoring.
+                {% elif prediction == 'Suspect' %}
+                    Some metrics indicate potential concerns. Further clinical evaluation is recommended.
+                {% else %}
+                    Urgent medical attention may be required as pathological signs were detected.
+                {% endif %}
+            </p>
+
+            <a href="/" class="back-btn">← Back to Monitoring Form</a>
+        </main>
+    </div>
+</body>
+</html>

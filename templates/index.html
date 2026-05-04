@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FetalAI - Premium Fetal Health Monitoring</title>
+    <meta name="description" content="Predict and monitor fetal health with advanced machine learning.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FetalAI</h1>
+            <p class="subtitle">AI-Powered Fetal Health Classification & Monitoring</p>
+        </header>
+
+        <main class="card">
+            <form action="/predict" method="POST">
+                <div class="form-grid">
+                    <!-- Core Features -->
+                    <div class="input-group">
+                        <label for="baseline_value">Baseline FHR (bpm)</label>
+                        <input type="number" step="any" name="baseline_value" id="baseline_value" placeholder="e.g. 120" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="accelerations">Accelerations</label>
+                        <input type="number" step="any" name="accelerations" id="accelerations" placeholder="e.g. 0.003" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="fetal_movement">Fetal Movement</label>
+                        <input type="number" step="any" name="fetal_movement" id="fetal_movement" placeholder="e.g. 0.0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="uterine_contractions">Uterine Contractions</label>
+                        <input type="number" step="any" name="uterine_contractions" id="uterine_contractions" placeholder="e.g. 0.005" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="light_decelerations">Light Decelerations</label>
+                        <input type="number" step="any" name="light_decelerations" id="light_decelerations" placeholder="e.g. 0.0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="severe_decelerations">Severe Decelerations</label>
+                        <input type="number" step="any" name="severe_decelerations" id="severe_decelerations" placeholder="e.g. 0.0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="prolongued_decelerations">Prolongued Decelerations</label>
+                        <input type="number" step="any" name="prolongued_decelerations" id="prolongued_decelerations" placeholder="e.g. 0.0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="abnormal_short_term_variability">Abnormal Short Term Variability</label>
+                        <input type="number" step="any" name="abnormal_short_term_variability" id="abnormal_short_term_variability" placeholder="e.g. 73" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="mean_value_of_short_term_variability">Mean Short Term Variability</label>
+                        <input type="number" step="any" name="mean_value_of_short_term_variability" id="mean_value_of_short_term_variability" placeholder="e.g. 0.5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="percentage_of_time_with_abnormal_long_term_variability">Abnormal Long Term Var (%)</label>
+                        <input type="number" step="any" name="percentage_of_time_with_abnormal_long_term_variability" id="percentage_of_time_with_abnormal_long_term_variability" placeholder="e.g. 43" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="mean_value_of_long_term_variability">Mean Long Term Variability</label>
+                        <input type="number" step="any" name="mean_value_of_long_term_variability" id="mean_value_of_long_term_variability" placeholder="e.g. 2.4" required>
+                    </div>
+                    
+                    <!-- Histogram Features -->
+                    <div class="input-group">
+                        <label for="histogram_width">Histogram Width</label>
+                        <input type="number" step="any" name="histogram_width" id="histogram_width" placeholder="e.g. 64" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_min">Histogram Min</label>
+                        <input type="number" step="any" name="histogram_min" id="histogram_min" placeholder="e.g. 62" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_max">Histogram Max</label>
+                        <input type="number" step="any" name="histogram_max" id="histogram_max" placeholder="e.g. 126" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_number_of_peaks">Number of Peaks</label>
+                        <input type="number" step="any" name="histogram_number_of_peaks" id="histogram_number_of_peaks" placeholder="e.g. 2" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_number_of_zeroes">Number of Zeroes</label>
+                        <input type="number" step="any" name="histogram_number_of_zeroes" id="histogram_number_of_zeroes" placeholder="e.g. 0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_mode">Histogram Mode</label>
+                        <input type="number" step="any" name="histogram_mode" id="histogram_mode" placeholder="e.g. 120" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_mean">Histogram Mean</label>
+                        <input type="number" step="any" name="histogram_mean" id="histogram_mean" placeholder="e.g. 137" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_median">Histogram Median</label>
+                        <input type="number" step="any" name="histogram_median" id="histogram_median" placeholder="e.g. 121" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_variance">Histogram Variance</label>
+                        <input type="number" step="any" name="histogram_variance" id="histogram_variance" placeholder="e.g. 73" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="histogram_tendency">Histogram Tendency</label>
+                        <input type="number" step="any" name="histogram_tendency" id="histogram_tendency" placeholder="e.g. 1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-predict">Analyze Fetal Health</button>
+            </form>
+        </main>
+
+        <footer style="margin-top: 3rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+            &copy; 2026 FetalAI. All rights reserved. Providing proactive healthcare solutions.
+        </footer>
+    </div>
+</body>
+</html>
